@@ -1,6 +1,6 @@
 const jwt = require("jsonwebtoken");
 
-const authMiddleware = (req, res, next) => {
+const authmiddleware = (req, res, next) => {
   try {
     // 🔍 Debug (baad me hata sakte ho)
     console.log("HEADERS:", req.headers);
@@ -33,8 +33,11 @@ const authMiddleware = (req, res, next) => {
       });
     }
 
+    // 🔑 Secret (Render compatible)
+    const SECRET_KEY = process.env.JWT_SECRET || "mysecretkey";
+
     // 🔑 Verify token
-    const decoded = jwt.verify(token, "mysecretkey");
+    const decoded = jwt.verify(token, SECRET_KEY);
 
     // ❌ Payload check
     if (!decoded || !decoded.id) {
@@ -63,4 +66,4 @@ const authMiddleware = (req, res, next) => {
   }
 };
 
-module.exports = authMiddleware;
+module.exports = authmiddleware;

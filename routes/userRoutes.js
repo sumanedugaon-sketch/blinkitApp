@@ -1,61 +1,19 @@
-// const express = require("express");
-// const router = express.Router();
-
-// const {
-//   register,
-//   login,
-//   getProfile
-// } = require("../controllers/userController");
-
-// const authMiddleware = require("../middleware/authMiddleware");
-
-// // 🔒 SAFE WRAPPER (async + sync dono handle karega)
-// const safe = (fn) => async (req, res, next) => {
-//   try {
-//     await fn(req, res, next);
-//   } catch (err) {
-//     console.error("CONTROLLER ERROR 👉", err);
-//     res.status(500).json({
-//       success: false,
-//       message: "Server error in controller",
-//       error: err.message
-//     });
-//   }
-// };
-
-// // ================= DEBUG ROUTE =================
-// // 🔥 Isse check karo route load ho raha hai ya nahi
-// router.get("/test", (req, res) => {
-//   res.send("User route working ✅");
-// });
-
-// // ================= PUBLIC ROUTES =================
-
-// router.post("/register", safe(register));
-// router.post("/login", safe(login));
-
-// // ================= PROTECTED ROUTES =================
-
-// // ✅ ONLY TOKEN USER DATA
-// router.get("/profile", authMiddleware, safe(getProfile));
-
-// module.exports = router;
-
-
 const express = require("express");
 const router = express.Router();
 
+// Controllers
 const {
   register,
   login,
   getProfile,
-  updateProfile,   // 🔥 add
-  deleteProfile    // 🔥 add
+  updateProfile,
+  deleteProfile
 } = require("../controllers/userController");
 
+// ✅ Middleware (ensure file exists)
 const authMiddleware = require("../middleware/authMiddleware");
 
-// 🔒 SAFE WRAPPER
+// 🔒 SAFE WRAPPER (async error handling)
 const safe = (fn) => async (req, res, next) => {
   try {
     await fn(req, res, next);
@@ -83,10 +41,10 @@ router.post("/login", safe(login));
 // ✅ GET PROFILE
 router.get("/profile", authMiddleware, safe(getProfile));
 
-// 🔥 UPDATE PROFILE
+// ✅ UPDATE PROFILE
 router.put("/profile", authMiddleware, safe(updateProfile));
 
-// 🔥 DELETE PROFILE
+// ✅ DELETE PROFILE
 router.delete("/profile", authMiddleware, safe(deleteProfile));
 
 module.exports = router;
